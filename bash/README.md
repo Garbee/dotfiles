@@ -86,8 +86,10 @@ Bash picks its startup files based on two questions:
       - `40-aliases.sh`: aliases: `ping` is prettyping, `...` and `....`
         go up two and three directories.
       - `45-functions.sh`: `mkcd DIR` (create and enter), `up [N]` (go up N
-        directories), and with fzf, `fcd [DIR]` (pick a directory to cd
-        into) and `fe [DIR]` (pick files to open in `$EDITOR`).
+        directories), on macOS `reloadenv` (set the login session's
+        environment variables again, in this shell too, without logging
+        out), and with fzf, `fcd [DIR]` (pick a directory to cd into) and
+        `fe [DIR]` (pick files to open in `$EDITOR`).
       - `50-prompt.sh`: the Starship prompt, if installed. Its config is
         `starship/starship.toml`, linked as `~/.config/starship.toml`.
    3. Sources **`~/.bashrc.local`** if it exists, for machine-specific
@@ -150,6 +152,11 @@ repo's `.gitignore` ignores `*.local`.
 | `~/.bash_logout.local`  | when a login shell exits                | cleanup                   |
 
 Each one loads after the tracked fragments, so anything it sets wins.
+
+These only reach shells. Variables that apps opened from the Dock or Finder
+need too go in `~/.environment.local`, which
+`environment/set-environment.sh` sources at login. Run `reloadenv` after
+changing it.
 
 ## Installer notes
 

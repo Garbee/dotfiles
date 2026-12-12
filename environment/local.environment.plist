@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Tracked in the dotfiles repo and symlinked by install-macos.sh. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.environment</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <!-- Through sh, as launchd doesn't expand $HOME itself. -->
+    <string>exec /bin/bash "$HOME/.dotfiles/environment/set-environment.sh"</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+</dict>
+</plist>
