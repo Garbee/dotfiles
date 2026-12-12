@@ -24,10 +24,12 @@ for __f in "$DOTFILES_BASH"/profile.d/*.sh; do
 done
 unset __f
 
+if [[ -d /Applications/Secretive.app ]]; then
+  export SSH_AUTH_SOCK="$HOME/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
+fi
+
 # Machine-specific environment (untracked).
 [[ -r "$HOME/.bash_profile.local" ]] && . "$HOME/.bash_profile.local"
-
-export SSH_AUTH_SOCK="$HOME/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
 
 # Bash doesn't read ~/.bashrc in login shells on its own, so do it here.
 # ~/.bashrc returns straight away if the shell isn't interactive.

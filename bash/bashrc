@@ -29,9 +29,15 @@ for __f in "$DOTFILES_BASH"/bashrc.d/*.sh; do
 done
 unset __f
 
+# Use Secretive's agent in shells that didn't go through ~/.bash_profile and
+# still have macOS's default agent. Any other value is kept, so that one set in
+# ~/.bash_profile.local isn't overwritten here.
+if [[ -d /Applications/Secretive.app ]] &&
+  [[ -z "${SSH_AUTH_SOCK:-}" || "$SSH_AUTH_SOCK" == */com.apple.launchd.*/Listeners ]]; then
+  export SSH_AUTH_SOCK="$HOME/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
+fi
+
 # Machine-specific interactive settings (untracked).
 [[ -r "$HOME/.bashrc.local" ]] && . "$HOME/.bashrc.local"
-
-export SSH_AUTH_SOCK="$HOME/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
 
 return 0
