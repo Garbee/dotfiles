@@ -32,4 +32,9 @@ unset __f
 # Machine-specific interactive settings (untracked).
 [[ -r "$HOME/.bashrc.local" ]] && . "$HOME/.bashrc.local"
 
+export SSH_AUTH_SOCK="$HOME/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
+
 return 0
+
+# Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
+case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac
