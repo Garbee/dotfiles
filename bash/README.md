@@ -55,6 +55,12 @@ Bash picks its startup files based on two questions:
         `CLICOLOR` (coloured `ls`), `BAT_THEME` (Nord), `LANG`,
         `SSH_AUTH_SOCK` (Secretive's agent, used for git commit signing),
         `DO_NOT_TRACK` and the like.
+      - `35-sccache.sh`: cargo build caching through sccache
+        (`RUSTC_WRAPPER`, a local disk cache backed by a shared read-only
+        WebDAV cache), only if sccache is installed and the cache's token
+        is in the login keychain. `sccache/set-token.sh` stores the token;
+        it is run by hand, not by `install-macos.sh`. `zsh/zprofile`
+        sources this fragment too, so keep it valid zsh.
       - `40-fzf.sh`: fzf lists files and directories with fd (skipping
         `.gitignore`d paths), and Ctrl-T previews files with bat.
    3. Sources **`~/.bash_profile.local`** if it exists, for machine-specific
@@ -128,7 +134,8 @@ added to a fragment runs in every new shell, so avoid starting programs
 there: running even a fast command such as `brew shellenv` or
 `fzf --bash` costs several milliseconds each time. Write out its output
 or source the files it prints instead, as `10-homebrew.sh` and
-`36-fzf.sh` do.
+`36-fzf.sh` do. The one exception is `35-sccache.sh`, which runs
+`security` to read its token from the keychain.
 
 ## Local overrides (untracked)
 
