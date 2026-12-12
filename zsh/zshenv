@@ -1,0 +1,10 @@
+# ~/.zshenv: read by EVERY zsh (login or not, interactive or not). Tracked
+# in the dotfiles repo and symlinked by install-macos.sh.
+#
+# The login shell is bash (see bash/README.md); zsh is set up only as far as
+# tools that insist on starting zsh (Antigravity) need.
+
+# Point SSH_AUTH_SOCK at Secretive when its agent socket is present (mirrors bash/profile.d/30-env.sh).
+if [[ -S "$HOME/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh" ]]; then
+  export SSH_AUTH_SOCK="$HOME/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
+fi

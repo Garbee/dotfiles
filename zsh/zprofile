@@ -1,0 +1,19 @@
+# ~/.zprofile: read by LOGIN zsh shells, after /etc/zprofile (whose
+# path_helper rebuilds PATH, which is why PATH is set here and not in
+# ~/.zshenv). Tracked in the dotfiles repo and symlinked by install-macos.sh.
+
+# Put Homebrew on PATH (also sets HOMEBREW_PREFIX, MANPATH, INFOPATH).
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+
+# Cargo build caching with sccache, when it is installed and its token is in
+# the keychain. The settings are bash's fragment, shared so they live in one
+# place; it needs Homebrew on PATH, so it comes after the block above.
+# %x is this file; :A follows the ~/.zprofile symlink into the repo.
+__dotfiles_sccache="${${(%):-%x}:A:h:h}/bash/profile.d/35-sccache.sh"
+[[ -r "$__dotfiles_sccache" ]] && . "$__dotfiles_sccache"
+unset __dotfiles_sccache
+
+# Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
+case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac

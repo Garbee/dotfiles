@@ -62,7 +62,7 @@ fi
 # The repository this script lives in (symlink targets point into it).
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 
-for module in lib xcode homebrew gh mas rust bash starship neovim claude codex herdr brave-origin pnpm ssh dotfiles-remote git sbx macos-settings wins color-palettes time-machine firewall touch-id-sudo login-shell; do
+for module in lib xcode homebrew gh mas rust bash zsh starship neovim claude codex herdr brave-origin pnpm ssh dotfiles-remote git sbx macos-settings wins color-palettes time-machine firewall touch-id-sudo login-shell; do
   # shellcheck source=/dev/null
   source "$DOTFILES/install/$module.sh"
 done
@@ -88,6 +88,7 @@ main() {
   install_mas_apps
   install_rust
   link_bash_files
+  link_zsh_files
   create_hushlogin
   link_starship_config
   link_neovim_config
