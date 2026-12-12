@@ -14,6 +14,3 @@ fi
 __dotfiles_sccache="${${(%):-%x}:A:h:h}/bash/profile.d/35-sccache.sh"
 [[ -r "$__dotfiles_sccache" ]] && . "$__dotfiles_sccache"
 unset __dotfiles_sccache
-
-# Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
-case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac
